@@ -11,5 +11,8 @@
   },
   "devDependencies": {
     "cypress": "^16.3.0"
+  },
+  "dependencies": {
+    "cypress-iframe": "^1.0.1"
   }
 }

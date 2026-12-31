@@ -1,0 +1,32 @@
+stages:
+  - test
+  - deploy
+
+cypress:
+  stage: test
+  image: cypress/included:16.3.0
+  script:
+    - npm ci
+    - npx cypress run --record
+  artifacts:
+    when: always
+    expire_in: never
+    paths:
+      - cypress/videos/
+      - cypress/screenshots/
+      - cypress/reports/
+
+publish-report:
+  stage: deploy
+  image: alpine:3.21
+  needs:
+    - job: cypress
+      artifacts: true
+  when: always
+  script:
+    - mkdir -p public
+    - cp -r cypress/reports/. public/
+  pages:
+    publish: public
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
